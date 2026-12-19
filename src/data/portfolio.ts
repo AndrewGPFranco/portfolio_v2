@@ -72,7 +72,7 @@ export const contact = {
   email: 'agpfdevfull1328@gmail.com',
   linkedin: 'https://www.linkedin.com/in/andrewgpsilva/',
   github: 'https://github.com/AndrewGPFranco',
-  cv: '', // link do PDF; vazio = botões de currículo bloqueados
+  cv: import.meta.env.BASE_URL + encodeURIComponent('Currículo - Andrew Gomes.pdf'), // link do PDF; vazio = botões de currículo bloqueados
   photo: import.meta.env.BASE_URL + 'perfil-rosto.jpg', // recorte 4:5 (desktop)
   photoSquare: import.meta.env.BASE_URL + 'perfil-rosto-quadrado.jpg', // recorte quadrado (celular)
 };

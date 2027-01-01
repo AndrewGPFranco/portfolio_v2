@@ -256,6 +256,44 @@ export const projects: Project[] = [
       { title: { pt: 'Recursos por plano numa anotação', en: 'Plan-based features in one annotation' },
         text: { pt: 'Criei a anotação @PlanResource com um aspecto (AOP) que confere, antes do método rodar, se o usuário tem aquele recurso no plano. Liberar ou bloquear uma feature virou uma linha no controller.', en: 'I made a @PlanResource annotation backed by an aspect (AOP) that checks, before the method runs, whether the user’s plan includes that feature. Turning a feature on or off is now one line in the controller.' } },
     ] },
+  { id: 'languages-studies', cover: 'languages-studies', url: 'languages-studies.api/v1/lyrics', name: { pt: 'Languages Studies', en: 'Languages Studies' },
+    status: { pt: 'Em evolução', en: 'In progress' },
+    desc: { pt: 'API pra estudar inglês com letras de música usando IA (Gemini ou Ollama local), com dicas de escuta e revisão por memory cards.', en: 'An API to study English through song lyrics using AI (Gemini or local Ollama), with listening tips and memory-card reviews.' },
+    stack: ['java', 'spring', 'gemini', 'ollama', 'postgres', 'flyway', 'docker', 'cicd'],
+    context: {
+      pt: 'Só ler tradução literal não ajuda a entender gíria, phrasal verb e fala rápida. Fiz essa API pra quebrar a letra em blocos com dicas de escuta voltadas pra quem fala português, e pra revisar o vocabulário depois em memory cards.',
+      en: 'Reading literal translations doesn’t help much with slang, phrasal verbs and fast speech. I built this API to break lyrics into blocks with listening tips for Portuguese speakers, and to review the vocabulary later with memory cards.',
+    },
+    facts: [
+      { pt: 'Em evolução', en: 'In progress' },
+      { pt: 'Java 25', en: 'Java 25' },
+      { pt: 'Spring Boot 4', en: 'Spring Boot 4' },
+      { pt: 'Gemini + Ollama', en: 'Gemini + Ollama' },
+      { pt: 'Arquitetura hexagonal', en: 'Hexagonal architecture' },
+    ],
+    flows: [
+      { title: { pt: 'Análise de letra', en: 'Lyrics analysis' }, nodes: [
+        { name: { pt: 'Requisição', en: 'Request' }, note: { pt: 'letra até 10k chars', en: 'lyrics up to 10k chars' } },
+        { name: { pt: 'Cache por hash', en: 'Hash cache' }, note: { pt: 'normaliza + SHA-256', en: 'normalizes + SHA-256' }, key: true },
+        { name: 'Gemini / Ollama', note: { pt: 'JSON estruturado + retry', en: 'structured JSON + retry' } },
+        { name: 'PostgreSQL', note: { pt: 'salva em JSONB', en: 'saves as JSONB' } },
+      ] },
+      { title: { pt: 'Revisão com memory cards', en: 'Memory card review' }, nodes: [
+        { name: { pt: 'API de cards', en: 'Cards API' }, note: { pt: 'sorteia lote e recebe respostas', en: 'picks batch and takes answers' } },
+        { name: { pt: 'Atualização em lote', en: 'Batch update' }, note: { pt: '@Transactional', en: '@Transactional' }, key: true },
+        { name: 'PostgreSQL', note: { pt: 'acertos e erros', en: 'hits and misses' } },
+      ] },
+    ],
+    highlights: [
+      { title: { pt: 'Alternar entre Gemini e Ollama por configuração', en: 'Switch between Gemini and Ollama in config' },
+        text: { pt: 'A parte de análise não fica presa a um provedor só. Mudando uma propriedade (@ConditionalOnProperty), a API troca entre o Gemini na nuvem e o qwen2.5:7b rodando local no Ollama com GPU AMD — assim eu desenvolvo e testo sem gastar cota.', en: 'The analysis layer isn’t tied to a single provider. By flipping one property (@ConditionalOnProperty), the API switches between Gemini in the cloud and qwen2.5:7b running locally on Ollama with an AMD GPU — so I can build and test without burning quota.' } },
+      { title: { pt: 'Cache de letras por hash pra não chamar a IA à toa', en: 'Hash cache for lyrics so the AI isn’t called twice' },
+        text: { pt: 'Antes de mandar pra IA, o texto limpa espaços extras e maiúsculas e gera um hash SHA-256 junto com o idioma. Se alguém já pediu aquela letra antes, a resposta volta direto do JSONB no Postgres. E se duas requisições chegarem ao mesmo tempo pra mesma música, a segunda pega o erro de duplicidade e devolve o que acabou de ser salvo.', en: 'Before sending anything to the AI, the text trims extra spaces and casing and builds a SHA-256 hash with the language. If someone already analyzed those lyrics before, the answer comes straight from Postgres JSONB. And if two requests arrive at the same time for the same song, the second one catches the duplicate error and returns what was just saved.' } },
+      { title: { pt: 'Resposta da IA sempre no formato certo', en: 'AI response always in the right shape' },
+        text: { pt: 'Tanto no Gemini quanto no Ollama vai um JSON Schema junto no pedido, obrigando o modelo a devolver as estrofes com texto original, tradução, expressão e dica de escuta. Antes de salvar no banco, o Jackson ainda confere tudo pra não gravar resposta quebrada.', en: 'Both Gemini and Ollama get a JSON Schema in the request, forcing the model to return stanzas with the original text, translation, expression and listening tip. Before saving to the database, Jackson checks everything so broken responses never get stored.' } },
+      { title: { pt: 'Tentativa automática se a API da IA falhar', en: 'Automatic retries when the AI API fails' },
+        text: { pt: 'Usando o @Retryable do próprio Spring, as chamadas HTTP pelo RestClient tentam de novo até 3 vezes (esperando 1s, 2s e 4s) se der erro 5xx, 429 ou cair a conexão, sem precisar puxar biblioteca de fora.', en: 'Using Spring’s own @Retryable, RestClient calls try again up to 3 times (waiting 1s, 2s and 4s) on 5xx, 429 or connection drops, with no extra library needed.' } },
+    ] },
 ];
 
 
@@ -265,4 +303,6 @@ export const extraNames: Record<string, string> = {
   tailwind: 'Tailwind CSS',
   primevue: 'PrimeVue',
   flyway: 'Flyway',
+  gemini: 'Gemini API',
+  ollama: 'Ollama',
 }

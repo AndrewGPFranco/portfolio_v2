@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #ffffff; stroke: #c9d1dc; }
+    .a { stroke: #172033; }
+    .g { stroke: #2e5bea; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1a2130; stroke: #2c3546; }
+      .a { stroke: #e6eaf2; }
+      .g { stroke: #7c9bff; }
+    }
+  </style>
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="16" stroke-width="2.5"/>
+  <path class="a" d="M12 45 L21 19 L30 45 M15.5 36.5 H26.5" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="g" d="M51 24.5 A11.5 13 0 1 0 51 39.5 V33 H43" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

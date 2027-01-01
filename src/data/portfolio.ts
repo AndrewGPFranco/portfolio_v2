@@ -69,7 +69,7 @@ export interface Highlight {
 
 // Seus links
 export const contact = {
-  email: 'agpfdevfull1328@gmail.com',
+  email: 'agpfdevfull@gmail.com',
   linkedin: 'https://www.linkedin.com/in/andrewgpsilva/',
   github: 'https://github.com/AndrewGPFranco',
   cv: import.meta.env.BASE_URL + encodeURIComponent('Currículo - Andrew Gomes.pdf'), // link do PDF; vazio = botões de currículo bloqueados
